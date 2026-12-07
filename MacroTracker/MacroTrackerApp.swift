@@ -9,9 +9,20 @@ import SwiftUI
 
 @main
 struct MacroTrackerApp: App {
+    @AppStorage("appTheme") private var appTheme: String = "system"
+    
+    var selectedColorScheme: ColorScheme? {
+        switch appTheme {
+        case "light": return .light
+        case "dark": return .dark
+        default: return nil
+        }
+    }
+    
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            SplashView()
+                .preferredColorScheme(selectedColorScheme)
         }
     }
 }
